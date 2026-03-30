@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>СеткаОнлайн — платформа для производителей</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f4f7;
+  --white: #ffffff;
+  --surface2: #f8f8fa;
+  --surface3: #ededf2;
+  --border: #e2e2ea;
+  --border2: #cbcbd6;
+  --accent: #2563eb;
+  --accent-light: #eff6ff;
+  --accent-dark: #1d4ed8;
+  --text: #111118;
+  --text2: #6b6b7a;
+  --text3: #a5a5b5;
+  --green: #16a34a;
+  --green-light: #f0fdf4;
+  --red: #dc2626;
+  --yellow: #ca8a04;
+  --yellow-light: #fefce8;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.05);
+  --shadow: 0 4px 16px rgba(0,0,0,0.07), 0 2px 6px rgba(0,0,0,0.04);
+  --shadow-lg: 0 20px 48px rgba(0,0,0,0.11), 0 8px 16px rgba(0,0,0,0.05);
+  --r: 12px; --r-sm: 8px;
+  --font: 'Outfit', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;min-height:100vh}
+.screen{display:none;min-height:100vh}
+.screen.active{display:block}
+#screen-register.active,#screen-success.active{display:flex}
+
+/* TOPBAR */
+.topbar{background:rgba(255,255,255,0.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;padding:0 16px;height:56px;display:flex;align-items:center;gap:10px}
+.topbar-logo{font-size:18px;font-weight:800;color:var(--accent);letter-spacing:-0.5px;flex:1}
+.topbar-logo span{color:var(--text)}
+.tbtn{padding:7px 14px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:var(--font);transition:all .15s}
+.tbtn-ghost{background:none;color:var(--text2);border:1px solid var(--border2)}
+.tbtn-ghost:hover{background:var(--surface3);color:var(--text)}
+.tbtn-primary{background:var(--accent);color:#fff}
+.tbtn-primary:hover{background:var(--accent-dark)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:var(--r);font-size:15px;font-weight:600;cursor:pointer;border:none;font-family:var(--font);transition:all .15s;text-decoration:none}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark);transform:translateY(-1px);box-shadow:0 4px 12px rgba(37,99,235,.3)}
+.btn-outline{background:none;color:var(--accent);border:1.5px solid var(--accent)}
+.btn-outline:hover{background:var(--accent-light)}
+.btn-ghost{background:none;color:var(--text2);border:1px solid var(--border2)}
+.btn-ghost:hover{background:var(--surface3);color:var(--text)}
+.btn-success{background:var(--green);color:#fff}
+.btn-success:hover{background:#15803d}
+.btn-full{width:100%}
+.btn-lg{padding:16px 28px;font-size:16px}
+.btn-sm{padding:8px 14px;font-size:13px}
+
+/* FORM */
+.field{margin-bottom:16px}
+.field-label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px}
+.field-hint{font-size:12px;color:var(--text3);font-weight:400;margin-left:4px}
+.field-input{width:100%;padding:11px 14px;border-radius:var(--r-sm);border:1.5px solid var(--border);background:var(--white);font-size:15px;font-family:var(--font);color:var(--text);outline:none;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+.field-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.field-input::placeholder{color:var(--text3)}
+select.field-input{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b6b7a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
+textarea.field-input{resize:vertical;min-height:80px}
+
+/* CARD */
+.card{background:var(--white);border-radius:var(--r);border:1px solid var(--border);box-shadow:var(--shadow-sm)}
+.card-pad{padding:20px}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600}
+.badge-green{background:var(--green-light);color:var(--green)}
+.badge-blue{background:var(--accent-light);color:var(--accent)}
+.badge-yellow{background:var(--yellow-light);color:var(--yellow)}
+.badge-gray{background:var(--surface3);color:var(--text2)}
+
+.divider{height:1px;background:var(--border);margin:20px 0}
+
+/* ======== LANDING ======== */
+#screen-landing{background:var(--white)}
+.hero{padding:52px 20px 40px;background:linear-gradient(180deg,#eef4ff 0%,#fff 100%);border-bottom:1px solid var(--border);text-align:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;background:var(--accent-light);color:var(--accent);padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:.5px;margin-bottom:20px;text-transform:uppercase}
+.hero h1{font-size:clamp(28px,8vw,50px);font-weight:800;line-height:1.1;letter-spacing:-1px;margin-bottom:16px}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero-sub{font-size:16px;color:var(--text2);max-width:340px;margin:0 auto 32px;line-height:1.6}
+.hero-btns{display:flex;flex-direction:column;gap:10px;align-items:center}
+.hero-btns .btn{min-width:240px}
+.hero-demo-badge{margin-top:28px;display:inline-flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--border);border-radius:20px;padding:8px 16px;font-size:13px;color:var(--text2);box-shadow:var(--shadow-sm)}
+.pulse{width:8px;height:8px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(22,163,74,.4)}50%{box-shadow:0 0 0 6px rgba(22,163,74,0)}}
+
+/* Trial banner */
+.trial-banner{margin:24px 20px 0;background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1px solid rgba(22,163,74,.25);border-radius:var(--r);padding:16px 20px;display:flex;gap:14px;align-items:flex-start}
+.trial-banner-icon{font-size:28px;flex-shrink:0}
+.trial-banner h3{font-size:15px;font-weight:700;color:var(--green);margin-bottom:4px}
+.trial-banner p{font-size:13px;color:#15803d;line-height:1.5}
+
+.how-section{padding:36px 20px;background:var(--bg)}
+.section-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);margin-bottom:8px}
+.section-title{font-size:24px;font-weight:800;letter-spacing:-.5px;margin-bottom:20px;line-height:1.2}
+.steps{display:flex;flex-direction:column;gap:14px}
+.step-card{background:var(--white);border-radius:var(--r);border:1px solid var(--border);padding:18px;display:flex;gap:14px;align-items:flex-start}
+.step-num{width:34px;height:34px;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0}
+.step-text h3{font-size:14px;font-weight:700;margin-bottom:3px}
+.step-text p{font-size:13px;color:var(--text2);line-height:1.5}
+
+/* Pricing */
+.pricing-section{padding:36px 20px}
+.plans-wrap{display:flex;flex-direction:column;gap:14px}
+.plan{background:var(--white);border-radius:var(--r);border:1px solid var(--border);padding:24px 20px;position:relative;box-shadow:var(--shadow-sm)}
+.plan.featured{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow)}
+.plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:4px 14px;border-radius:20px;white-space:nowrap}
+.plan-name{font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.plan-price{font-size:34px;font-weight:800;color:var(--text);letter-spacing:-1px}
+.plan-price sub{font-size:15px;font-weight:500;color:var(--text2);letter-spacing:0}
+.plan-trial{display:inline-flex;align-items:center;gap:5px;background:var(--green-light);color:var(--green);padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;margin:8px 0 12px}
+.plan-desc{font-size:13px;color:var(--text2);margin-bottom:16px}
+.plan-features{list-style:none;margin-bottom:20px}
+.plan-features li{font-size:13px;padding:5px 0;display:flex;gap:8px;align-items:flex-start;border-bottom:1px solid var(--border);color:var(--text2)}
+.plan-features li:last-child{border:none}
+.plan-features li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0}
+
+/* ======== REGISTER ======== */
+#screen-register{background:var(--bg);flex-direction:column;align-items:center;justify-content:flex-start}
+.register-wrap{width:100%;max-width:480px;padding:24px 16px 40px}
+.register-header{text-align:center;margin-bottom:28px;padding-top:16px}
+.register-header h2{font-size:24px;font-weight:800;letter-spacing:-.5px;margin-bottom:8px}
+.register-header p{font-size:14px;color:var(--text2)}
+.register-card{background:var(--white);border-radius:var(--r);border:1px solid var(--border);box-shadow:var(--shadow);padding:24px 20px}
+.register-footer{text-align:center;margin-top:14px;font-size:13px;color:var(--text2)}
+.register-footer a{color:var(--accent);cursor:pointer;font-weight:600}
+
+/* Plan selector cards */
+.plan-selector{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.plan-sel-card{border:1.5px solid var(--border);border-radius:var(--r-sm);padding:14px 16px;cursor:pointer;transition:all .15s;position:relative;background:var(--white)}
+.plan-sel-card:hover{border-color:var(--border2)}
+.plan-sel-card.active{border-color:var(--accent);background:var(--accent-light)}
+.plan-sel-card input[type=radio]{position:absolute;opacity:0;pointer-events:none}
+.psc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.psc-name{font-size:14px;font-weight:700}
+.psc-price{font-size:16px;font-weight:800;color:var(--accent)}
+.psc-trial{font-size:12px;color:var(--green);font-weight:600}
+.psc-desc{font-size:12px;color:var(--text2)}
+
+/* ======== CALCULATOR ======== */
+#screen-calc{background:var(--bg)}
+.producer-topbar{background:var(--white);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100}
+.producer-avatar{width:38px;height:38px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff;flex-shrink:0}
+.producer-info{flex:1;min-width:0}
+.producer-info h3{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.producer-info span{font-size:12px;color:var(--text2)}
+.cart-btn-top{position:relative;background:var(--accent-light);border:1.5px solid var(--accent);border-radius:10px;padding:7px 12px;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap;font-family:var(--font)}
+.cart-badge-top{position:absolute;top:-7px;right:-7px;background:var(--red);color:#fff;font-size:10px;font-weight:800;width:18px;height:18px;border-radius:50%;display:none;align-items:center;justify-content:center;font-family:var(--mono)}
+
+.calc-body{padding:16px;max-width:640px;margin:0 auto;padding-bottom:100px}
+.calc-section-title{font-size:12px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px}
+
+/* Mesh type */
+.mesh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.mesh-card{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r);padding:14px 10px;text-align:center;cursor:pointer;transition:all .15s}
+.mesh-card:hover{border-color:var(--accent);background:var(--accent-light)}
+.mesh-card.sel{border-color:var(--accent);background:var(--accent-light);box-shadow:0 0 0 1px var(--accent)}
+.mesh-icon{width:36px;height:36px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center}
+.mesh-card-name{font-size:13px;font-weight:700;color:var(--text);display:block}
+.mesh-card-price{font-size:11px;color:var(--text3);display:block;margin-top:2px;font-family:var(--mono)}
+
+/* Color */
+.color-row{display:flex;gap:10px;margin-bottom:20px}
+.color-opt{flex:1;background:var(--white);border:1.5px solid var(--border);border-radius:var(--r-sm);padding:10px 6px;text-align:center;cursor:pointer;transition:all .15s}
+.color-opt:hover{border-color:var(--border2)}
+.color-opt.sel{border-color:var(--accent);background:var(--accent-light);box-shadow:0 0 0 1px var(--accent)}
+.color-dot{width:24px;height:24px;border-radius:50%;margin:0 auto 6px;border:2px solid rgba(0,0,0,.1)}
+.color-name{font-size:12px;font-weight:600;color:var(--text)}
+.color-coef{font-size:10px;color:var(--text3);font-family:var(--mono)}
+
+/* Size block */
+.size-block{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:16px}
+.size-inputs{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:end;margin-bottom:6px}
+.size-sep{font-size:18px;color:var(--text3);padding-bottom:10px;text-align:center}
+.size-field label{display:block;font-size:11px;font-weight:700;color:var(--text2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px}
+.size-field input{width:100%;padding:10px 6px;border-radius:var(--r-sm);border:1.5px solid var(--border);background:var(--bg);font-size:16px;font-family:var(--mono);color:var(--text);outline:none;text-align:center;-webkit-appearance:none;appearance:none;transition:all .15s}
+.size-field input:focus{border-color:var(--accent);background:var(--white);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.size-note{font-size:12px;color:var(--accent);font-weight:600;text-align:center;margin-top:6px;padding:8px;background:var(--accent-light);border-radius:var(--r-sm)}
+
+/* Price block */
+.price-block{background:var(--accent);border-radius:var(--r);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;box-shadow:0 4px 16px rgba(37,99,235,.22)}
+.price-info{color:rgba(255,255,255,.8);font-size:13px}
+.price-info strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;opacity:.7}
+.price-big{font-size:36px;font-weight:800;color:#fff;font-family:var(--mono);letter-spacing:-1px}
+.price-per{font-size:12px;color:rgba(255,255,255,.65);margin-top:2px}
+
+/* Cart drawer */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;display:none}
+.overlay.open{display:block}
+.drawer{position:fixed;bottom:0;left:0;right:0;z-index:201;background:var(--white);border-radius:20px 20px 0 0;max-height:88vh;overflow-y:auto;display:none;box-shadow:0 -8px 40px rgba(0,0,0,.12);animation:slideUp .26s cubic-bezier(.32,.72,0,1)}
+.drawer.open{display:block}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.drawer-handle{width:36px;height:4px;background:var(--border2);border-radius:2px;margin:12px auto 0}
+.drawer-head{padding:16px 20px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.drawer-head h3{font-size:18px;font-weight:800}
+.drawer-close{width:30px;height:30px;border-radius:50%;background:var(--surface3);border:none;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;color:var(--text2)}
+.cart-item{padding:14px 20px;display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid var(--border)}
+.cart-item-body{flex:1}
+.cart-item-name{font-size:14px;font-weight:700;margin-bottom:3px}
+.cart-item-meta{font-size:12px;color:var(--text2);font-family:var(--mono);line-height:1.6}
+.cart-item-price{font-size:16px;font-weight:800;color:var(--accent);font-family:var(--mono);white-space:nowrap}
+.cart-item-del{background:none;border:none;color:var(--text3);cursor:pointer;font-size:18px;padding:0 0 0 8px;line-height:1;transition:color .15s}
+.cart-item-del:hover{color:var(--red)}
+.cart-summary{padding:16px 20px}
+.cart-total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cart-total-row .label{font-size:14px;color:var(--text2)}
+.cart-total-row .val{font-size:22px;font-weight:800;color:var(--text);font-family:var(--mono)}
+.cart-empty-state{padding:48px 20px;text-align:center}
+.cart-empty-state .icon{font-size:48px;margin-bottom:12px}
+.cart-empty-state p{font-size:14px;color:var(--text2)}
+
+/* ======== PAYMENT ======== */
+.payment-page{background:var(--bg)}
+.payment-wrap{max-width:480px;margin:0 auto;padding:24px 16px 40px}
+.payment-back{display:flex;align-items:center;gap:8px;color:var(--text2);font-size:14px;font-weight:600;cursor:pointer;margin-bottom:20px;background:none;border:none;font-family:var(--font)}
+.payment-back:hover{color:var(--text)}
+.payment-card{background:var(--white);border-radius:var(--r);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden;margin-bottom:16px}
+.payment-card-head{background:var(--accent);padding:24px 20px;text-align:center}
+.payment-card-head .label{font-size:13px;color:rgba(255,255,255,.7);margin-bottom:4px}
+.payment-total{font-size:48px;font-weight:800;color:#fff;font-family:var(--mono);letter-spacing:-2px}
+.payment-total sup{font-size:24px;letter-spacing:0}
+.spb-section{padding:20px}
+.spb-title{font-size:14px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.spb-logo{background:#1d2951;color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:4px;letter-spacing:.5px}
+.spb-sub{font-size:13px;color:var(--text2);margin-bottom:16px;line-height:1.5}
+.spb-qr-block{background:var(--bg);border-radius:var(--r);border:1px solid var(--border);padding:20px;text-align:center;margin-bottom:16px}
+.qr-code{width:160px;height:160px;margin:0 auto 12px;background:var(--white);border-radius:8px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.qr-code svg{width:140px;height:140px}
+.qr-hint{font-size:12px;color:var(--text2)}
+.spb-or{text-align:center;position:relative;margin:16px 0}
+.spb-or::before{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:var(--border)}
+.spb-or span{position:relative;background:var(--white);padding:0 12px;font-size:12px;color:var(--text3);font-weight:600}
+.order-item-row{display:flex;justify-content:space-between;padding:10px 20px;border-bottom:1px solid var(--border);font-size:13px}
+.order-item-row:last-child{border:none}
+.order-item-desc{color:var(--text2)}
+.order-item-price{font-weight:700;font-family:var(--mono)}
+
+/* ======== SUCCESS ======== */
+#screen-success{background:var(--bg);align-items:center;justify-content:center;padding:24px}
+.success-card{background:var(--white);border-radius:var(--r);border:1px solid var(--border);box-shadow:var(--shadow-lg);padding:40px 24px;text-align:center;max-width:360px;width:100%}
+.success-icon{font-size:64px;margin-bottom:20px;animation:bounceIn .5s ease;display:block}
+@keyframes bounceIn{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+.success-card h2{font-size:26px;font-weight:800;letter-spacing:-.5px;margin-bottom:10px}
+.success-card p{font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:20px}
+.success-order-badge{background:var(--accent-light);border:1px solid rgba(37,99,235,.2);border-radius:var(--r-sm);padding:12px 16px;margin-bottom:16px}
+.success-order-badge .num{font-size:22px;font-weight:800;color:var(--accent);font-family:var(--mono)}
+.success-order-badge .hint{font-size:12px;color:var(--text2);margin-top:2px}
+.sms-note{background:var(--green-light);border:1px solid rgba(22,163,74,.2);border-radius:var(--r-sm);padding:12px 16px;font-size:13px;color:var(--green);font-weight:600;margin-bottom:24px;display:flex;align-items:center;gap:8px;justify-content:center}
+
+/* ======== CABINET ======== */
+#screen-cabinet{background:var(--bg)}
+.cabinet-topbar{background:var(--white);border-bottom:1px solid var(--border);padding:0 16px;height:56px;display:flex;align-items:center;gap:12px}
+.cabinet-topbar-title{font-size:17px;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cabinet-tab-bar{background:var(--white);border-bottom:1px solid var(--border);display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cabinet-tab-bar::-webkit-scrollbar{display:none}
+.cab-tab{padding:12px 18px;font-size:14px;font-weight:600;color:var(--text2);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:all .15s}
+.cab-tab.active{color:var(--accent);border-color:var(--accent)}
+.cabinet-body{padding:16px;max-width:800px;margin:0 auto;padding-bottom:40px}
+
+/* Trial notice */
+.trial-notice{background:var(--yellow-light);border:1px solid rgba(202,138,4,.25);border-radius:var(--r);padding:14px 16px;display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
+.trial-notice-icon{font-size:22px;flex-shrink:0}
+.trial-notice-text h4{font-size:14px;font-weight:700;color:var(--yellow);margin-bottom:3px}
+.trial-notice-text p{font-size:13px;color:#92400e;line-height:1.4}
+
+/* Link card */
+.link-card{background:var(--white);border-radius:var(--r);border:1px solid var(--border);padding:16px 20px;margin-bottom:16px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow-sm)}
+.link-icon-wrap{width:40px;height:40px;background:var(--accent-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.link-text{flex:1;min-width:0}
+.link-text label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--text3)}
+.link-text .url{font-size:13px;font-family:var(--mono);color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.copy-btn{padding:7px 14px;border-radius:var(--r-sm);background:var(--surface3);border:1px solid var(--border2);font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font);color:var(--text2);white-space:nowrap;transition:all .15s}
+.copy-btn:hover{background:var(--border2);color:var(--text)}
+
+/* Stats */
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat-card{background:var(--white);border-radius:var(--r);border:1px solid var(--border);padding:14px 12px;text-align:center;box-shadow:var(--shadow-sm)}
+.stat-card .val{font-size:26px;font-weight:800;color:var(--text);font-family:var(--mono);letter-spacing:-1px}
+.stat-card .lbl{font-size:11px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+
+/* Orders */
+.orders-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.orders-head h3{font-size:16px;font-weight:800}
+.order-card{background:var(--white);border-radius:var(--r);border:1px solid var(--border);margin-bottom:12px;box-shadow:var(--shadow-sm);overflow:hidden}
+.order-card-top{padding:14px 16px;display:flex;align-items:flex-start;gap:12px}
+.order-num-badge{font-size:13px;font-weight:800;color:var(--accent);font-family:var(--mono);background:var(--accent-light);padding:4px 10px;border-radius:8px;white-space:nowrap}
+.order-client-info{flex:1;min-width:0}
+.order-client-name{font-size:15px;font-weight:700}
+.order-client-phone{font-size:12px;color:var(--text2);font-family:var(--mono)}
+.order-amount{font-size:18px;font-weight:800;color:var(--text);font-family:var(--mono);white-space:nowrap}
+.order-items-section{padding:0 16px 12px}
+.order-item-line{font-size:12px;color:var(--text2);padding:4px 0;border-bottom:1px dashed var(--border);display:flex;justify-content:space-between}
+.order-item-line:last-child{border:none}
+.order-comment{background:var(--bg);border-radius:var(--r-sm);margin:0 16px 12px;padding:10px 12px;font-size:13px;color:var(--text2);border-left:3px solid var(--border2)}
+.order-footer{border-top:1px solid var(--border);padding:12px 16px;background:var(--bg);display:flex;align-items:center;justify-content:space-between}
+.ready-switch{display:flex;align-items:center;gap:10px;cursor:pointer}
+.switch-track{width:44px;height:24px;background:var(--border2);border-radius:12px;position:relative;transition:background .2s;flex-shrink:0}
+.switch-track.on{background:var(--green)}
+.switch-thumb{position:absolute;top:3px;left:3px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform .2s;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.switch-track.on .switch-thumb{transform:translateX(20px)}
+.switch-label{font-size:13px;font-weight:600;color:var(--text)}
+.sms-sent{font-size:11px;font-family:var(--mono);color:var(--green)}
+.sms-pending{font-size:11px;font-family:var(--mono);color:var(--text3)}
+.order-date{font-size:11px;color:var(--text3);font-family:var(--mono)}
+
+/* Price editor */
+.price-editor-card{background:var(--white);border-radius:var(--r);border:1px solid var(--border);box-shadow:var(--shadow-sm);margin-bottom:16px;overflow:hidden}
+.price-editor-head{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.price-editor-head h4{font-size:14px;font-weight:700}
+.price-row{display:flex;align-items:center;padding:10px 16px;border-bottom:1px solid var(--border);gap:12px}
+.price-row:last-child{border:none}
+.price-row-label{flex:1;font-size:13px;color:var(--text)}
+.price-row-sublabel{font-size:11px;color:var(--text3)}
+.price-input-wrap{display:flex;align-items:center;gap:4px;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r-sm);overflow:hidden;transition:border-color .15s}
+.price-input-wrap:focus-within{border-color:var(--accent)}
+.price-input{width:80px;border:none;background:transparent;padding:8px 6px;font-size:14px;font-weight:700;font-family:var(--mono);color:var(--text);outline:none;text-align:right}
+.price-currency{font-size:13px;color:var(--text2);padding-right:8px;font-weight:600}
+
+/* Toast */
+.toast-container{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:500;pointer-events:none;display:flex;flex-direction:column;gap:8px;align-items:center}
+.toast{background:var(--text);color:#fff;padding:12px 20px;border-radius:var(--r);font-size:14px;font-weight:600;box-shadow:var(--shadow-lg);animation:toastIn .25s ease;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.toast-error{background:var(--red)}
+@keyframes toastIn{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+</style>
+</head>
+<body>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ===================== LANDING ===================== -->
+<div class="screen active" id="screen-landing">
+  <div class="topbar">
+    <div class="topbar-logo">Сетка<span>Онлайн</span></div>
+    <button class="tbtn tbtn-ghost" onclick="goTo('cabinet')">Войти</button>
+    <button class="tbtn tbtn-primary" onclick="goTo('register')">Подключиться</button>
+  </div>
+
+  <div class="hero">
+    <div class="hero-eyebrow">🪟 Москитные сетки</div>
+    <h1>Продавайте сетки<br><em>без звонков</em></h1>
+    <p class="hero-sub">Ваши клиенты сами считают, заказывают и оплачивают через ваш личный калькулятор</p>
+    <div class="hero-btns">
+      <button class="btn btn-primary btn-lg" onclick="goTo('register')">Попробовать 14 дней бесплатно</button>
+      <button class="btn btn-outline" onclick="demoCalc()">Смотреть демо 👁</button>
+    </div>
+    <div class="hero-demo-badge">
+      <div class="pulse"></div>
+      Сейчас онлайн: 3 производителя принимают заказы
+    </div>
+  </div>
+
+  <div class="trial-banner">
+    <div class="trial-banner-icon">🎁</div>
+    <div>
+      <h3>14 дней бесплатно</h3>
+      <p>Полный доступ ко всем функциям без оплаты. За 3 дня до окончания пришлём напоминание.</p>
+    </div>
+  </div>
+
+  <div class="how-section">
+    <div class="section-label">Как это работает</div>
+    <div class="section-title">Три шага до<br>автоматических продаж</div>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-text"><h3>Регистрируетесь</h3><p>Вносите данные компании, настраиваете цены. 5 минут.</p></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-text"><h3>Получаете ссылку</h3><p>Уникальная страница с вашим калькулятором. Отправляйте клиентам.</p></div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-text"><h3>Заказы падают сами</h3><p>Клиент считает, оплачивает через СБП — заказ сразу в вашем кабинете.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pricing-section">
+    <div class="section-label">Тарифы</div>
+    <div class="section-title">Прозрачная цена</div>
+    <div class="plans-wrap">
+      <div class="plan">
+        <div class="plan-name">Базовый</div>
+        <div class="plan-price">2 000 <sub>₽/мес</sub></div>
+        <div class="plan-trial">🎁 14 дней бесплатно</div>
+        <div class="plan-desc">Всё необходимое для онлайн-продаж</div>
+        <ul class="plan-features">
+          <li>Личный калькулятор для клиентов</li>
+          <li>Уникальная ссылка на страницу</li>
+          <li>Таблица всех заказов</li>
+          <li>Оплата через СБП</li>
+          <li>SMS клиенту о готовности</li>
+          <li>Редактор цен за м²</li>
+        </ul>
+        <button class="btn btn-outline btn-full" onclick="goTo('register')">Начать бесплатно</button>
+      </div>
+      <div class="plan featured">
+        <div class="plan-badge">Индивидуальный</div>
+        <div class="plan-name" style="margin-top:8px">Индивидуальный</div>
+        <div class="plan-price">По запросу</div>
+        <div class="plan-trial">🎁 14 дней бесплатно</div>
+        <div class="plan-desc">Персональная настройка под ваш бизнес</div>
+        <ul class="plan-features">
+          <li>Всё из базового</li>
+          <li>Брендированная страница (лого, цвета)</li>
+          <li>Кастомные поля заказа</li>
+          <li>Интеграция с вашим сайтом</li>
+          <li>Персональный менеджер</li>
+          <li>Приоритетная поддержка 24/7</li>
+        </ul>
+        <button class="btn btn-primary btn-full" onclick="goTo('register')">Оставить заявку</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== REGISTER ===================== -->
+<div class="screen" id="screen-register">
+  <div class="topbar">
+    <button class="tbtn tbtn-ghost" onclick="goTo('landing')" style="padding:7px 10px">← Назад</button>
+    <div class="topbar-logo" style="text-align:center">Сетка<span>Онлайн</span></div>
+    <div style="width:68px"></div>
+  </div>
+  <div class="register-wrap">
+    <div class="register-header">
+      <h2>Регистрация</h2>
+      <p>Создайте кабинет — 14 дней бесплатно</p>
+    </div>
+    <div class="register-card">
+      <div class="field">
+        <label class="field-label">Название компании</label>
+        <input class="field-input" id="reg-company" type="text" placeholder="ООО «МоскитСеть» или ИП Иванов">
+      </div>
+      <div class="field">
+        <label class="field-label">Контактное лицо</label>
+        <input class="field-input" id="reg-name" type="text" placeholder="Иванов Иван Иванович">
+      </div>
+      <div class="field">
+        <label class="field-label">Телефон</label>
+        <input class="field-input" id="reg-phone" type="tel" placeholder="+7 900 000-00-00">
+      </div>
+      <div class="field">
+        <label class="field-label">Email <span class="field-hint">(уведомление об окончании пробного периода)</span></label>
+        <input class="field-input" id="reg-email" type="email" placeholder="email@company.ru">
+      </div>
+      <div class="field">
+        <label class="field-label">Город</label>
+        <input class="field-input" id="reg-city" type="text" placeholder="Москва">
+      </div>
+      <div class="divider"></div>
+      <div class="field">
+        <label class="field-label">Телефон для получения СБП-платежей</label>
+        <input class="field-input" id="reg-sbp" type="tel" placeholder="+7 900 000-00-00">
+      </div>
+      <div style="background:var(--accent-light);border:1px solid rgba(37,99,235,.15);border-radius:var(--r-sm);padding:12px 14px;margin-bottom:16px;font-size:13px;color:var(--text2)">
+        💡 Клиенты переводят оплату на этот номер через СБП. Заказ появляется в кабинете сразу после подтверждения клиентом.
+      </div>
+      <div class="divider"></div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:12px;color:var(--text2);text-transform:uppercase;letter-spacing:.5px">Тариф</div>
+      <div class="plan-selector">
+        <label class="plan-sel-card active" id="psc-base" onclick="selectPlan('base')">
+          <input type="radio" name="plan" value="base" checked>
+          <div class="psc-top"><span class="psc-name">Базовый</span><span class="psc-price">2 000 ₽/мес</span></div>
+          <div class="psc-trial">🎁 14 дней бесплатно</div>
+          <div class="psc-desc">Калькулятор, таблица заказов, СБП, SMS</div>
+        </label>
+        <label class="plan-sel-card" id="psc-pro" onclick="selectPlan('pro')">
+          <input type="radio" name="plan" value="pro">
+          <div class="psc-top"><span class="psc-name">Индивидуальный</span><span class="psc-price">По запросу</span></div>
+          <div class="psc-trial">🎁 14 дней бесплатно</div>
+          <div class="psc-desc">Брендирование, кастомные поля, персональный менеджер</div>
+        </label>
+      </div>
+      <button class="btn btn-primary btn-full btn-lg" onclick="registerProducer()">Создать кабинет →</button>
+      <div style="font-size:12px;color:var(--text3);text-align:center;margin-top:10px">Карта не нужна. Пробный период 14 дней без оплаты.</div>
+    </div>
+    <div class="register-footer">Уже есть кабинет? <a onclick="goTo('cabinet')">Войти</a></div>
+  </div>
+</div>
+
+<!-- ===================== CALCULATOR ===================== -->
+<div class="screen" id="screen-calc">
+  <div class="producer-topbar">
+    <div class="producer-avatar" id="calc-avatar">?</div>
+    <div class="producer-info">
+      <h3 id="calc-name">Производитель</h3>
+      <span id="calc-city">Россия</span>
+    </div>
+    <button class="cart-btn-top" onclick="openCart()">
+      🛒 <span id="cart-total-top">0 ₽</span>
+      <div class="cart-badge-top" id="cart-badge-top">0</div>
+    </button>
+  </div>
+
+  <div class="calc-body">
+    <!-- Mesh type -->
+    <div style="margin-bottom:20px">
+      <div class="calc-section-title">Тип сетки</div>
+      <div class="mesh-grid">
+        <div class="mesh-card sel" id="mesh-0" onclick="selectMesh(0)">
+          <!-- Icon: обычная (flat grid) -->
+          <div class="mesh-icon">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="32" height="32" rx="3" stroke="#2563eb" stroke-width="2" fill="none"/>
+              <line x1="2" y1="9" x2="34" y2="9" stroke="#2563eb" stroke-width="1.5"/>
+              <line x1="2" y1="16" x2="34" y2="16" stroke="#2563eb" stroke-width="1.5"/>
+              <line x1="2" y1="23" x2="34" y2="23" stroke="#2563eb" stroke-width="1.5"/>
+              <line x1="2" y1="30" x2="34" y2="30" stroke="#2563eb" stroke-width="1.5"/>
+              <line x1="9" y1="2" x2="9" y2="34" stroke="#2563eb" stroke-width="1.5"/>
+              <line x1="16" y1="2" x2="16" y2="34" stroke="#2563eb" stroke-width="1.5"/>
+              <line x1="23" y1="2" x2="23" y2="34" stroke="#2563eb" stroke-width="1.5"/>
+              <line x1="30" y1="2" x2="30" y2="34" stroke="#2563eb" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="mesh-card-name">Обычная</span>
+          <span class="mesh-card-price" id="mp-0">от 350₽/м²</span>
+        </div>
+        <div class="mesh-card" id="mesh-1" onclick="selectMesh(1)">
+          <!-- Icon: вставная (frame with inset) -->
+          <div class="mesh-icon">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="1" y="1" width="34" height="34" rx="3" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+              <rect x="6" y="6" width="24" height="24" rx="2" stroke="#2563eb" stroke-width="1.5" fill="none" stroke-dasharray="3 2"/>
+              <line x1="6" y1="11" x2="30" y2="11" stroke="#2563eb" stroke-width="1"/>
+              <line x1="6" y1="16" x2="30" y2="16" stroke="#2563eb" stroke-width="1"/>
+              <line x1="6" y1="21" x2="30" y2="21" stroke="#2563eb" stroke-width="1"/>
+              <line x1="6" y1="26" x2="30" y2="26" stroke="#2563eb" stroke-width="1"/>
+              <line x1="11" y1="6" x2="11" y2="30" stroke="#2563eb" stroke-width="1"/>
+              <line x1="16" y1="6" x2="16" y2="30" stroke="#2563eb" stroke-width="1"/>
+              <line x1="21" y1="6" x2="21" y2="30" stroke="#2563eb" stroke-width="1"/>
+              <line x1="26" y1="6" x2="26" y2="30" stroke="#2563eb" stroke-width="1"/>
+            </svg>
+          </div>
+          <span class="mesh-card-name">Вставная</span>
+          <span class="mesh-card-price" id="mp-1">от 420₽/м²</span>
+        </div>
+        <div class="mesh-card" id="mesh-2" onclick="selectMesh(2)">
+          <!-- Icon: плиссе (accordion/pleats) -->
+          <div class="mesh-icon">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="1" y="4" width="34" height="28" rx="2" stroke="#2563eb" stroke-width="2" fill="none"/>
+              <!-- pleats: vertical accordion folds -->
+              <path d="M7 4 L7 32" stroke="#2563eb" stroke-width="1.5"/>
+              <path d="M11 4 L11 32" stroke="#2563eb" stroke-width="2.5"/>
+              <path d="M15 4 L15 32" stroke="#2563eb" stroke-width="1.5"/>
+              <path d="M19 4 L19 32" stroke="#2563eb" stroke-width="2.5"/>
+              <path d="M23 4 L23 32" stroke="#2563eb" stroke-width="1.5"/>
+              <path d="M27 4 L27 32" stroke="#2563eb" stroke-width="2.5"/>
+              <!-- shadow effect between pleats -->
+              <path d="M9 4 L9 32" stroke="#93c5fd" stroke-width="1"/>
+              <path d="M13 4 L13 32" stroke="#93c5fd" stroke-width="1"/>
+              <path d="M17 4 L17 32" stroke="#93c5fd" stroke-width="1"/>
+              <path d="M21 4 L21 32" stroke="#93c5fd" stroke-width="1"/>
+              <path d="M25 4 L25 32" stroke="#93c5fd" stroke-width="1"/>
+            </svg>
+          </div>
+          <span class="mesh-card-name">Плиссе</span>
+          <span class="mesh-card-price" id="mp-2">от 680₽/м²</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Color -->
+    <div style="margin-bottom:20px">
+      <div class="calc-section-title">Цвет профиля</div>
+      <div class="color-row">
+        <div class="color-opt sel" id="color-0" onclick="selectColor(0)">
+          <div class="color-dot" style="background:#f0f0f0;border:1.5px solid #ccc"></div>
+          <div class="color-name">Белый</div>
+          <div class="color-coef">× 1.00</div>
+        </div>
+        <div class="color-opt" id="color-1" onclick="selectColor(1)">
+          <div class="color-dot" style="background:#7a5230"></div>
+          <div class="color-name">Коричневый</div>
+          <div class="color-coef">× 1.05</div>
+        </div>
+        <div class="color-opt" id="color-2" onclick="selectColor(2)">
+          <div class="color-dot" style="background:#3a3a3a"></div>
+          <div class="color-name">Антрацит</div>
+          <div class="color-coef">× 1.10</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Size -->
+    <div class="size-block" style="margin-bottom:20px">
+      <div class="calc-section-title" style="margin-bottom:12px">Размеры и количество</div>
+      <div class="size-inputs">
+        <div class="size-field">
+          <label>Ширина (мм)</label>
+          <input type="number" id="inp-w" value="600" min="200" max="3000" step="10" oninput="calcPrice()">
+        </div>
+        <div class="size-sep">×</div>
+        <div class="size-field">
+          <label>Высота (мм)</label>
+          <input type="number" id="inp-h" value="1400" min="200" max="3000" step="10" oninput="calcPrice()">
+        </div>
+        <div class="size-sep">&nbsp;</div>
+        <div class="size-field">
+          <label>Кол-во</label>
+          <input type="number" id="inp-qty" value="1" min="1" max="100" oninput="calcPrice()">
+        </div>
+      </div>
+      <div class="size-note">📐 Размеры указывайте готового изделия!</div>
+    </div>
+
+    <!-- Price -->
+    <div class="price-block">
+      <div class="price-info">
+        <strong>Стоимость позиции</strong>
+        <span id="calc-formula">600×1400мм × 1шт</span>
+      </div>
+      <div style="text-align:right">
+        <div class="price-big" id="calc-price">0 ₽</div>
+        <div class="price-per" id="calc-per">0 ₽/шт</div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary btn-full btn-lg" onclick="addToCart()">+ Добавить в корзину</button>
+  </div>
+</div>
+
+<!-- Cart overlay + drawer -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-handle"></div>
+  <div class="drawer-head">
+    <h3>Корзина</h3>
+    <button class="drawer-close" onclick="closeCart()">✕</button>
+  </div>
+  <div id="drawer-content"></div>
+</div>
+
+<!-- ===================== PAYMENT ===================== -->
+<div class="screen" id="screen-payment">
+  <div class="payment-page">
+    <div class="payment-wrap">
+      <button class="payment-back" onclick="goTo('calc')">← Назад</button>
+      <div class="payment-card">
+        <div class="payment-card-head">
+          <div class="label">Итого к оплате</div>
+          <div class="payment-total"><sup>₽</sup><span id="pay-amount">0</span></div>
+        </div>
+        <div id="pay-items"></div>
+      </div>
+      <div class="payment-card">
+        <div class="spb-section">
+          <div class="spb-title"><span class="spb-logo">СБП</span>Оплата через Систему быстрых платежей</div>
+          <div class="spb-sub">Переведите точную сумму на номер телефона или отсканируйте QR-код в приложении банка</div>
+          <div class="spb-qr-block">
+            <div class="qr-code">
+              <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+                <rect width="140" height="140" fill="white"/>
+                <rect x="8" y="8" width="42" height="42" rx="4" fill="none" stroke="#111" stroke-width="4"/>
+                <rect x="16" y="16" width="26" height="26" rx="2" fill="#111"/>
+                <rect x="90" y="8" width="42" height="42" rx="4" fill="none" stroke="#111" stroke-width="4"/>
+                <rect x="98" y="16" width="26" height="26" rx="2" fill="#111"/>
+                <rect x="8" y="90" width="42" height="42" rx="4" fill="none" stroke="#111" stroke-width="4"/>
+                <rect x="16" y="98" width="26" height="26" rx="2" fill="#111"/>
+                <rect x="60" y="8" width="8" height="8" rx="1" fill="#111"/><rect x="72" y="8" width="8" height="8" rx="1" fill="#111"/>
+                <rect x="60" y="20" width="8" height="8" rx="1" fill="#111"/><rect x="72" y="20" width="8" height="8" rx="1" fill="#111"/>
+                <rect x="60" y="32" width="8" height="8" rx="1" fill="#111"/>
+                <rect x="8" y="60" width="8" height="8" rx="1" fill="#111"/><rect x="20" y="60" width="8" height="8" rx="1" fill="#111"/>
+                <rect x="32" y="60" width="8" height="8" rx="1" fill="#111"/><rect x="8" y="72" width="8" height="8" rx="1" fill="#111"/>
+                <rect x="60" y="60" width="8" height="8" rx="1" fill="#111"/><rect x="72" y="60" width="8" height="8" rx="1" fill="#111"/>
+                <rect x="84" y="60" width="8" height="8" rx="1" fill="#111"/><rect x="96" y="60" width="8" height="8" rx="1" fill="#111"/>
+                <rect x="108" y="60" width="8" height="8" rx="1" fill="#111"/><rect x="120" y="60" width="8" height="8" rx="1" fill="#111"/>
+                <rect x="60" y="72" width="8" height="8" rx="1" fill="#111"/><rect x="84" y="72" width="8" height="8" rx="1" fill="#111"/>
+                <rect x="108" y="72" width="8" height="8" rx="1" fill="#111"/><rect x="60" y="84" width="8" height="8" rx="1" fill="#111"/>
+                <rect x="72" y="84" width="8" height="8" rx="1" fill="#111"/><rect x="96" y="84" width="8" height="8" rx="1" fill="#111"/>
+                <rect x="120" y="84" width="8" height="8" rx="1" fill="#111"/><rect x="60" y="96" width="8" height="8" rx="1" fill="#111"/>
+                <rect x="84" y="96" width="8" height="8" rx="1" fill="#111"/><rect x="96" y="96" width="8" height="8" rx="1" fill="#111"/>
+                <rect x="108" y="96" width="8" height="8" rx="1" fill="#111"/><rect x="60" y="108" width="8" height="8" rx="1" fill="#111"/>
+                <rect x="72" y="108" width="8" height="8" rx="1" fill="#111"/><rect x="96" y="108" width="8" height="8" rx="1" fill="#111"/>
+                <rect x="120" y="108" width="8" height="8" rx="1" fill="#111"/>
+              </svg>
+            </div>
+            <div class="qr-hint">Сканируйте в приложении банка</div>
+          </div>
+          <div class="spb-or"><span>или переведите на номер</span></div>
+          <div style="background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r-sm);padding:12px 16px;font-size:18px;font-weight:800;font-family:var(--mono);color:var(--text);text-align:center;letter-spacing:2px;margin-bottom:12px" id="sbp-phone-display">+7 900 000-00-00</div>
+          <div style="background:var(--accent-light);border:1px solid rgba(37,99,235,.2);border-radius:var(--r-sm);padding:12px 14px;font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:8px">
+            1. Откройте приложение банка<br>
+            2. Переводы → По номеру → СБП<br>
+            3. Введите номер и сумму: <strong id="sbp-sum-hint">0 ₽</strong><br>
+            4. В комментарии: <strong id="sbp-order-hint">#0001</strong>
+          </div>
+        </div>
+      </div>
+      <div class="payment-card" style="padding:20px">
+        <div style="font-size:14px;font-weight:700;margin-bottom:14px">Ваши данные</div>
+        <div class="field">
+          <label class="field-label">Имя</label>
+          <input class="field-input" id="pay-name" type="text" placeholder="Иванов Иван">
+        </div>
+        <div class="field">
+          <label class="field-label">Телефон <span class="field-hint">(для SMS о готовности)</span></label>
+          <input class="field-input" id="pay-phone" type="tel" placeholder="+7 900 000-00-00">
+        </div>
+        <div class="field" style="margin-bottom:0">
+          <label class="field-label">Комментарий к заказу <span class="field-hint">(необязательно)</span></label>
+          <textarea class="field-input" id="pay-comment" placeholder="Пожелания, срочность, особенности монтажа..."></textarea>
+        </div>
+      </div>
+      <button class="btn btn-success btn-full btn-lg" onclick="confirmOrder()" style="margin-top:4px">✓ Я оплатил — подтвердить заказ</button>
+      <div style="font-size:12px;color:var(--text3);text-align:center;margin-top:10px">Заказ появится в кабинете производителя сразу после подтверждения</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SUCCESS ===================== -->
+<div class="screen" id="screen-success">
+  <div class="success-page" style="background:var(--bg);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px">
+    <div class="success-card">
+      <span class="success-icon">🎉</span>
+      <h2>Заказ принят!</h2>
+      <p>Производитель уже видит ваш заказ и скоро приступит к работе</p>
+      <div class="success-order-badge">
+        <div class="num" id="success-num">#0001</div>
+        <div class="hint">Номер вашего заказа</div>
+      </div>
+      <div class="sms-note">📱 SMS придёт когда заказ будет готов</div>
+      <button class="btn btn-outline btn-full" onclick="newOrder()">Сделать ещё один заказ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CABINET ===================== -->
+<div class="screen" id="screen-cabinet">
+  <div class="cabinet-topbar">
+    <div class="cabinet-topbar-title" id="cab-title">Мой кабинет</div>
+    <button class="tbtn tbtn-ghost" onclick="goTo('landing')" style="font-size:12px;padding:6px 10px">Выйти</button>
+  </div>
+  <div class="cabinet-tab-bar">
+    <div class="cab-tab active" id="tab-orders" onclick="cabTab('orders')">Заказы</div>
+    <div class="cab-tab" id="tab-prices" onclick="cabTab('prices')">Мои цены</div>
+    <div class="cab-tab" id="tab-link" onclick="cabTab('link')">Моя ссылка</div>
+    <div class="cab-tab" id="tab-profile" onclick="cabTab('profile')">Профиль</div>
+  </div>
+  <div class="cabinet-body">
+
+    <!-- ORDERS -->
+    <div id="cab-orders">
+      <div class="trial-notice">
+        <div class="trial-notice-icon">⏳</div>
+        <div class="trial-notice-text">
+          <h4>Пробный период: осталось 11 дней</h4>
+          <p>До 10.04.2025 все функции доступны бесплатно. После — 2 000 ₽/мес.</p>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="val" id="stat-total">0</div><div class="lbl">Заказов</div></div>
+        <div class="stat-card"><div class="val" id="stat-pending">0</div><div class="lbl">Ожидают</div></div>
+        <div class="stat-card"><div class="val" id="stat-revenue">0₽</div><div class="lbl">Выручка</div></div>
+      </div>
+      <div class="orders-head">
+        <h3>Все заказы</h3>
+        <div class="badge badge-blue" id="orders-count-badge">0 шт</div>
+      </div>
+      <div id="orders-list"></div>
+    </div>
+
+    <!-- PRICES -->
+    <div id="cab-prices" style="display:none">
+      <div style="font-size:14px;color:var(--text2);margin-bottom:16px;line-height:1.5">Установите цену за 1 м² для каждого типа сетки. Цвет влияет на итоговую стоимость через коэффициент (Белый ×1.00, Коричневый ×1.05, Антрацит ×1.10).</div>
+      
+      <div class="price-editor-card">
+        <div class="price-editor-head">
+          <h4>🪟 Обычная сетка</h4>
+          <span class="badge badge-gray">за 1 м²</span>
+        </div>
+        <div class="price-row">
+          <div><div class="price-row-label">Базовая цена</div><div class="price-row-sublabel">Белый профиль (×1.00)</div></div>
+          <div class="price-input-wrap"><input class="price-input" id="price-0" type="number" value="350" min="1" oninput="updatePriceDisplay()"><span class="price-currency">₽</span></div>
+        </div>
+        <div class="price-row" style="background:var(--bg)">
+          <div><div class="price-row-label">Коричневый профиль</div><div class="price-row-sublabel">×1.05 от базовой</div></div>
+          <div style="font-size:14px;font-weight:700;font-family:var(--mono);color:var(--text2)" id="price-0-brown">368 ₽</div>
+        </div>
+        <div class="price-row">
+          <div><div class="price-row-label">Антрацит профиль</div><div class="price-row-sublabel">×1.10 от базовой</div></div>
+          <div style="font-size:14px;font-weight:700;font-family:var(--mono);color:var(--text2)" id="price-0-antr">385 ₽</div>
+        </div>
+      </div>
+
+      <div class="price-editor-card">
+        <div class="price-editor-head">
+          <h4>🔲 Вставная сетка</h4>
+          <span class="badge badge-gray">за 1 м²</span>
+        </div>
+        <div class="price-row">
+          <div><div class="price-row-label">Базовая цена</div><div class="price-row-sublabel">Белый профиль (×1.00)</div></div>
+          <div class="price-input-wrap"><input class="price-input" id="price-1" type="number" value="420" min="1" oninput="updatePriceDisplay()"><span class="price-currency">₽</span></div>
+        </div>
+        <div class="price-row" style="background:var(--bg)">
+          <div><div class="price-row-label">Коричневый профиль</div><div class="price-row-sublabel">×1.05</div></div>
+          <div style="font-size:14px;font-weight:700;font-family:var(--mono);color:var(--text2)" id="price-1-brown">441 ₽</div>
+        </div>
+        <div class="price-row">
+          <div><div class="price-row-label">Антрацит профиль</div><div class="price-row-sublabel">×1.10</div></div>
+          <div style="font-size:14px;font-weight:700;font-family:var(--mono);color:var(--text2)" id="price-1-antr">462 ₽</div>
+        </div>
+      </div>
+
+      <div class="price-editor-card">
+        <div class="price-editor-head">
+          <h4>📂 Плиссе</h4>
+          <span class="badge badge-gray">за 1 м²</span>
+        </div>
+        <div class="price-row">
+          <div><div class="price-row-label">Базовая цена</div><div class="price-row-sublabel">Белый профиль (×1.00)</div></div>
+          <div class="price-input-wrap"><input class="price-input" id="price-2" type="number" value="680" min="1" oninput="updatePriceDisplay()"><span class="price-currency">₽</span></div>
+        </div>
+        <div class="price-row" style="background:var(--bg)">
+          <div><div class="price-row-label">Коричневый профиль</div><div class="price-row-sublabel">×1.05</div></div>
+          <div style="font-size:14px;font-weight:700;font-family:var(--mono);color:var(--text2)" id="price-2-brown">714 ₽</div>
+        </div>
+        <div class="price-row">
+          <div><div class="price-row-label">Антрацит профиль</div><div class="price-row-sublabel">×1.10</div></div>
+          <div style="font-size:14px;font-weight:700;font-family:var(--mono);color:var(--text2)" id="price-2-antr">748 ₽</div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-full" onclick="savePrices()">Сохранить цены</button>
+      <div style="font-size:12px;color:var(--text3);text-align:center;margin-top:8px">Изменения применятся к калькулятору мгновенно</div>
+    </div>
+
+    <!-- LINK -->
+    <div id="cab-link" style="display:none">
+      <div class="link-card">
+        <div class="link-icon-wrap">🔗</div>
+        <div class="link-text">
+          <label>Ваша ссылка для клиентов</label>
+          <div class="url" id="producer-link-display">setkaonline.ru/order/...</div>
+        </div>
+        <button class="copy-btn" onclick="copyLink(this)">Копировать</button>
+      </div>
+      <div class="card card-pad" style="margin-bottom:16px">
+        <div style="font-size:14px;font-weight:700;margin-bottom:10px">Как поделиться?</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.8">
+          📱 Отправьте в WhatsApp или Telegram<br>
+          💬 Добавьте в объявление на Авито<br>
+          📄 Распечатайте QR-код на визитке<br>
+          🌐 Разместите на своём сайте
+        </div>
+      </div>
+      <button class="btn btn-outline btn-full" onclick="demoCalcFromCabinet()">Открыть мой калькулятор 👁</button>
+    </div>
+
+    <!-- PROFILE -->
+    <div id="cab-profile" style="display:none">
+      <div class="card card-pad" style="margin-bottom:16px">
+        <div style="font-size:15px;font-weight:700;margin-bottom:14px">Данные компании</div>
+        <div class="field"><label class="field-label">Название</label><input class="field-input" id="prof-company" type="text"></div>
+        <div class="field"><label class="field-label">Город</label><input class="field-input" id="prof-city" type="text"></div>
+        <div class="field"><label class="field-label">Телефон для СБП</label><input class="field-input" id="prof-sbp" type="tel"></div>
+        <button class="btn btn-primary btn-sm" onclick="saveProfile()">Сохранить</button>
+      </div>
+      <div class="card card-pad">
+        <div style="font-size:15px;font-weight:700;margin-bottom:6px">Тарифный план</div>
+        <div style="font-size:13px;color:var(--text2);margin-bottom:12px" id="cab-plan-display">Базовый — 2 000 ₽/мес</div>
+        <div class="badge badge-yellow" style="margin-bottom:8px">⏳ Пробный период: 11 дней</div>
+        <div style="font-size:12px;color:var(--text3);margin-top:6px">После окончания пробного периода придёт уведомление на email</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ==================== JS ==================== -->
+<script>
+const MESH = [
+  { name: 'Обычная', key: 0 },
+  { name: 'Вставная', key: 1 },
+  { name: 'Плиссе', key: 2 },
+];
+const COLORS = [
+  { name: 'Белый', coef: 1.00 },
+  { name: 'Коричневый', coef: 1.05 },
+  { name: 'Антрацит', coef: 1.10 },
+];
+
+let ST = {
+  meshIdx: 0,
+  colorIdx: 0,
+  cart: [],
+  producer: {
+    id: 'demo123',
+    company: 'ООО «МоскитСеть»',
+    name: 'Иванов Иван',
+    phone: '+7 999 123-45-67',
+    sbp: '+7 999 123-45-67',
+    city: 'Москва',
+    plan: 'base',
+  },
+  prices: [350, 420, 680],
+  orders: [
+    { id:1, num:'0001', client:'Петрова М.С.', phone:'+7 903 111-22-33', date:'29.03.2025',
+      items:[{mesh:'Обычная',color:'Белый',w:600,h:1400,qty:2,price:1176}], total:2352, comment:'Срочно! Нужно к пятнице', ready:false, smsStatus:'pending' },
+    { id:2, num:'0002', client:'Сидоров К.В.', phone:'+7 916 777-88-99', date:'30.03.2025',
+      items:[{mesh:'Плиссе',color:'Антрацит',w:900,h:1600,qty:1,price:1082}], total:1082, comment:'', ready:true, smsStatus:'sent' },
+  ],
+  orderCounter: 3,
+};
+
+function goTo(s){
+  document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+  document.getElementById('screen-'+s).classList.add('active');
+  window.scrollTo(0,0);
+  if(s==='cabinet') renderCabinet();
+  if(s==='calc') { updateProducerHeader(); calcPrice(); }
+}
+
+function demoCalc(){ updateProducerHeader(); goTo('calc'); }
+function demoCalcFromCabinet(){ updateProducerHeader(); goTo('calc'); }
+
+/* REGISTRATION */
+function selectPlan(p){
+  document.querySelectorAll('.plan-sel-card').forEach(c=>c.classList.remove('active'));
+  document.getElementById('psc-'+p).classList.add('active');
+}
+function registerProducer(){
+  const company=document.getElementById('reg-company').value.trim();
+  const name=document.getElementById('reg-name').value.trim();
+  const phone=document.getElementById('reg-phone').value.trim();
+  const sbp=document.getElementById('reg-sbp').value.trim();
+  const city=document.getElementById('reg-city').value.trim();
+  const plan=document.querySelector('input[name=plan]:checked')?.value||'base';
+  if(!company||!name||!phone||!sbp){ showToast('⚠️ Заполните все обязательные поля','error'); return; }
+  const id=Math.random().toString(36).slice(2,8);
+  ST.producer={id,company,name,phone,sbp,city,plan,email:document.getElementById('reg-email').value.trim()};
+  updateProducerHeader();
+  showToast('✅ Кабинет создан! Ссылка: setkaonline.ru/order/'+id);
+  goTo('cabinet');
+}
+
+function updateProducerHeader(){
+  if(!ST.producer) return;
+  const words=ST.producer.company.replace(/[^а-яА-ЯёЁa-zA-Z0-9]/g,' ').trim().split(/\s+/);
+  const initials=words.slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'П';
+  document.getElementById('calc-avatar').textContent=initials;
+  document.getElementById('calc-name').textContent=ST.producer.company;
+  document.getElementById('calc-city').textContent=ST.producer.city||'Россия';
+}
+
+/* CALCULATOR */
+function selectMesh(i){
+  ST.meshIdx=i;
+  document.querySelectorAll('.mesh-card').forEach((c,j)=>c.classList.toggle('sel',j===i));
+  calcPrice();
+}
+function selectColor(i){
+  ST.colorIdx=i;
+  document.querySelectorAll('.color-opt').forEach((c,j)=>c.classList.toggle('sel',j===i));
+  calcPrice();
+}
+function calcPrice(){
+  const w=parseInt(document.getElementById('inp-w').value)||0;
+  const h=parseInt(document.getElementById('inp-h').value)||0;
+  const qty=parseInt(document.getElementById('inp-qty').value)||1;
+  const area=(w/1000)*(h/1000);
+  const base=ST.prices[ST.meshIdx];
+  const coef=COLORS[ST.colorIdx].coef;
+  const unit=Math.round(area*base*coef);
+  const total=unit*qty;
+  document.getElementById('calc-price').textContent=total.toLocaleString('ru')+' ₽';
+  document.getElementById('calc-per').textContent=unit.toLocaleString('ru')+' ₽/шт';
+  document.getElementById('calc-formula').textContent=`${w}×${h}мм × ${qty}шт`;
+}
+
+function addToCart(){
+  const w=parseInt(document.getElementById('inp-w').value)||0;
+  const h=parseInt(document.getElementById('inp-h').value)||0;
+  const qty=parseInt(document.getElementById('inp-qty').value)||1;
+  if(w<200||h<200){ showToast('⚠️ Минимальный размер 200 мм','error'); return; }
+  const area=(w/1000)*(h/1000);
+  const base=ST.prices[ST.meshIdx];
+  const coef=COLORS[ST.colorIdx].coef;
+  const unit=Math.round(area*base*coef);
+  ST.cart.push({id:Date.now(),mesh:MESH[ST.meshIdx].name,color:COLORS[ST.colorIdx].name,w,h,qty,price:unit*qty});
+  updateCartBadge();
+  openCart();
+}
+function updateCartBadge(){
+  const n=ST.cart.length;
+  const t=ST.cart.reduce((s,i)=>s+i.price,0);
+  const b=document.getElementById('cart-badge-top');
+  b.textContent=n; b.style.display=n?'flex':'none';
+  document.getElementById('cart-total-top').textContent=t.toLocaleString('ru')+' ₽';
+}
+
+/* CART */
+function openCart(){ renderCart(); document.getElementById('overlay').classList.add('open'); document.getElementById('drawer').classList.add('open'); }
+function closeCart(){ document.getElementById('overlay').classList.remove('open'); document.getElementById('drawer').classList.remove('open'); }
+function renderCart(){
+  const el=document.getElementById('drawer-content');
+  if(!ST.cart.length){
+    el.innerHTML=`<div class="cart-empty-state"><div class="icon">🛒</div><p>Корзина пуста<br>Добавьте позиции выше</p></div>`;
+    return;
+  }
+  const total=ST.cart.reduce((s,i)=>s+i.price,0);
+  el.innerHTML=ST.cart.map(item=>`
+    <div class="cart-item">
+      <div class="cart-item-body">
+        <div class="cart-item-name">${item.mesh} — ${item.color}</div>
+        <div class="cart-item-meta">${item.w}×${item.h}мм · ${item.qty} шт</div>
+      </div>
+      <div class="cart-item-price">${item.price.toLocaleString('ru')} ₽</div>
+      <button class="cart-item-del" onclick="removeItem(${item.id})">✕</button>
+    </div>`).join('')+`
+  <div class="cart-summary">
+    <div class="cart-total-row"><span class="label">Итого</span><span class="val">${total.toLocaleString('ru')} ₽</span></div>
+    <button class="btn btn-primary btn-full btn-lg" style="margin-top:8px" onclick="goToPayment()">Оформить заказ →</button>
+    <button class="btn btn-ghost btn-full" style="margin-top:8px" onclick="closeCart()">Продолжить выбор</button>
+  </div>`;
+}
+function removeItem(id){ ST.cart=ST.cart.filter(i=>i.id!==id); updateCartBadge(); renderCart(); }
+
+/* PAYMENT */
+function goToPayment(){
+  closeCart();
+  const total=ST.cart.reduce((s,i)=>s+i.price,0);
+  const num=String(ST.orderCounter).padStart(4,'0');
+  document.getElementById('pay-amount').textContent=total.toLocaleString('ru');
+  document.getElementById('sbp-phone-display').textContent=ST.producer?.sbp||'+7 999 123-45-67';
+  document.getElementById('sbp-sum-hint').textContent=total.toLocaleString('ru')+' ₽';
+  document.getElementById('sbp-order-hint').textContent='#'+num;
+  document.getElementById('pay-items').innerHTML=ST.cart.map(i=>`
+    <div class="order-item-row">
+      <span class="order-item-desc">${i.mesh}, ${i.color}, ${i.w}×${i.h}мм × ${i.qty}шт</span>
+      <span class="order-item-price">${i.price.toLocaleString('ru')} ₽</span>
+    </div>`).join('')+`
+    <div class="order-item-row" style="font-weight:700;border-top:2px solid var(--border);padding-top:12px">
+      <span>Итого</span><span style="color:var(--accent)">${total.toLocaleString('ru')} ₽</span>
+    </div>`;
+  goTo('payment');
+}
+
+function confirmOrder(){
+  const name=document.getElementById('pay-name').value.trim();
+  const phone=document.getElementById('pay-phone').value.trim();
+  const comment=document.getElementById('pay-comment').value.trim();
+  if(!name||!phone){ showToast('⚠️ Укажите имя и телефон','error'); return; }
+  const total=ST.cart.reduce((s,i)=>s+i.price,0);
+  const num=String(ST.orderCounter).padStart(4,'0');
+  ST.orders.unshift({
+    id:ST.orderCounter, num, client:name, phone,
+    date:fmtDate(new Date()),
+    items:ST.cart.map(i=>({mesh:i.mesh,color:i.color,w:i.w,h:i.h,qty:i.qty,price:i.price})),
+    total, comment, ready:false, smsStatus:'pending'
+  });
+  ST.orderCounter++;
+  ST.cart=[];
+  updateCartBadge();
+  document.getElementById('success-num').textContent='#'+num;
+  goTo('success');
+}
+function newOrder(){ goTo('calc'); }
+
+/* CABINET */
+function cabTab(t){
+  ['orders','prices','link','profile'].forEach(x=>{
+    document.getElementById('cab-'+x).style.display=x===t?'block':'none';
+    document.getElementById('tab-'+x).classList.toggle('active',x===t);
+  });
+  if(t==='link'&&ST.producer) document.getElementById('producer-link-display').textContent='setkaonline.ru/order/'+ST.producer.id;
+  if(t==='profile'&&ST.producer){
+    document.getElementById('prof-company').value=ST.producer.company||'';
+    document.getElementById('prof-city').value=ST.producer.city||'';
+    document.getElementById('prof-sbp').value=ST.producer.sbp||'';
+    document.getElementById('cab-plan-display').textContent=ST.producer.plan==='pro'?'Индивидуальный — по запросу':'Базовый — 2 000 ₽/мес';
+  }
+}
+
+function renderCabinet(){
+  if(ST.producer) document.getElementById('cab-title').textContent=ST.producer.company;
+  const pending=ST.orders.filter(o=>!o.ready).length;
+  const revenue=ST.orders.reduce((s,o)=>s+o.total,0);
+  document.getElementById('stat-total').textContent=ST.orders.length;
+  document.getElementById('stat-pending').textContent=pending;
+  const rv=revenue>=1000?Math.round(revenue/100)/10+'к':revenue;
+  document.getElementById('stat-revenue').textContent=rv+'₽';
+  document.getElementById('orders-count-badge').textContent=ST.orders.length+' шт';
+  const list=document.getElementById('orders-list');
+  if(!ST.orders.length){ list.innerHTML=`<div style="text-align:center;padding:40px;color:var(--text2);font-size:14px">Заказов пока нет.<br>Поделитесь ссылкой с клиентами!</div>`; return; }
+  list.innerHTML=ST.orders.map(o=>`
+    <div class="order-card" id="oc-${o.id}">
+      <div class="order-card-top">
+        <div class="order-num-badge">#${o.num}</div>
+        <div class="order-client-info">
+          <div class="order-client-name">${o.client}</div>
+          <div class="order-client-phone">${o.phone}</div>
+        </div>
+        <div class="order-amount">${o.total.toLocaleString('ru')} ₽</div>
+      </div>
+      <div class="order-items-section">
+        ${o.items.map(i=>`<div class="order-item-line"><span>${i.mesh}, ${i.color}, ${i.w}×${i.h}мм × ${i.qty}шт</span><span style="font-weight:700">${i.price.toLocaleString('ru')} ₽</span></div>`).join('')}
+      </div>
+      ${o.comment?`<div class="order-comment">💬 ${o.comment}</div>`:''}
+      <div class="order-footer">
+        <label class="ready-switch" onclick="toggleReady(${o.id})">
+          <div class="switch-track ${o.ready?'on':''}" id="st-${o.id}"><div class="switch-thumb"></div></div>
+          <span class="switch-label" id="sl-${o.id}">${o.ready?'Готов':'Не готов'}</span>
+        </label>
+        <div style="text-align:right">
+          <div class="${o.smsStatus==='sent'?'sms-sent':'sms-pending'}" id="sms-${o.id}">${o.smsStatus==='sent'?'📱 SMS отправлено':'⏳ SMS при готовности'}</div>
+          <div class="order-date">${o.date}</div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function toggleReady(id){
+  const o=ST.orders.find(x=>x.id===id); if(!o) return;
+  o.ready=!o.ready;
+  const tr=document.getElementById('st-'+id);
+  const sl=document.getElementById('sl-'+id);
+  const sm=document.getElementById('sms-'+id);
+  if(tr) tr.classList.toggle('on',o.ready);
+  if(sl) sl.textContent=o.ready?'Готов':'Не готов';
+  if(o.ready){
+    o.smsStatus='sent';
+    if(sm){ sm.textContent='📱 SMS отправлено'; sm.className='sms-sent'; }
+    showToast('📱 SMS отправлено: '+o.client);
+    updateStats();
+  } else {
+    o.smsStatus='pending';
+    if(sm){ sm.textContent='⏳ SMS при готовности'; sm.className='sms-pending'; }
+    updateStats();
+  }
+}
+function updateStats(){
+  const pending=ST.orders.filter(o=>!o.ready).length;
+  const revenue=ST.orders.reduce((s,o)=>s+o.total,0);
+  document.getElementById('stat-pending').textContent=pending;
+  const rv=revenue>=1000?Math.round(revenue/100)/10+'к':revenue;
+  document.getElementById('stat-revenue').textContent=rv+'₽';
+}
+
+/* PRICES */
+function updatePriceDisplay(){
+  [0,1,2].forEach(i=>{
+    const base=parseInt(document.getElementById('price-'+i).value)||0;
+    document.getElementById('price-'+i+'-brown').textContent=Math.round(base*1.05)+' ₽';
+    document.getElementById('price-'+i+'-antr').textContent=Math.round(base*1.10)+' ₽';
+    document.getElementById('mp-'+i).textContent='от '+base+'₽/м²';
+  });
+}
+function savePrices(){
+  [0,1,2].forEach(i=>{ ST.prices[i]=parseInt(document.getElementById('price-'+i).value)||ST.prices[i]; });
+  calcPrice();
+  showToast('✅ Цены сохранены');
+}
+function saveProfile(){
+  if(!ST.producer) return;
+  ST.producer.company=document.getElementById('prof-company').value.trim();
+  ST.producer.city=document.getElementById('prof-city').value.trim();
+  ST.producer.sbp=document.getElementById('prof-sbp').value.trim();
+  updateProducerHeader();
+  showToast('✅ Профиль сохранён');
+}
+function copyLink(btn){
+  const url='setkaonline.ru/order/'+(ST.producer?.id||'demo');
+  navigator.clipboard?.writeText(url).catch(()=>{});
+  btn.textContent='✓ Скопировано';
+  setTimeout(()=>btn.textContent='Копировать',2000);
+}
+
+/* TOAST */
+function showToast(msg,type){
+  const el=document.createElement('div');
+  el.className='toast'+(type==='error'?' toast-error':'');
+  el.textContent=msg;
+  const c=document.getElementById('toastContainer');
+  c.appendChild(el);
+  setTimeout(()=>el.remove(),3000);
+}
+
+/* UTIL */
+function fmtDate(d){ return d.toLocaleDateString('ru',{day:'2-digit',month:'2-digit',year:'numeric'}); }
+
+/* INIT */
+updateProducerHeader();
+calcPrice();
+updatePriceDisplay();
+</script>
+</body>
+</html>
